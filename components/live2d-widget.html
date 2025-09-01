@@ -1,0 +1,45 @@
+<!-- Live2D Top 3 Models Picker (CDN-based) -->
+<div style="position: fixed; top: 20px; right: 20px; z-index: 99999;">
+  <select id="modelSelector" onchange="changeModel(this.value)">
+    <option value="shizuku">Shizuku</option>
+    <option value="miku">Miku</option>
+    <option value="z16">Z16</option>
+  </select>
+</div>
+<div id="live2d-widget-container" style="position: fixed; right: 0; bottom: 0; z-index: 99999;"></div>
+
+<script src="https://unpkg.com/live2d-widget@3.1.4/lib/L2Dwidget.min.js"></script>
+<script>
+  let currentModel = "shizuku";
+  function loadModel(name) {
+    L2Dwidget.init({
+      model: {
+        jsonPath: `https://unpkg.com/live2d-widget-model-${name}@1.0.5/assets/${name}.model.json`
+      },
+      display: {
+        position: "right",
+        width: 180,
+        height: 320,
+        hOffset: 0,
+        vOffset: -20
+      },
+      dialog: {
+        enable: true,
+        script: {
+          "tap face": "Hey! I'm " + name.charAt(0).toUpperCase() + name.slice(1) + "!",
+          "idle 10": "Still with you~",
+          "idle 20": "Want to switch models?"
+        }
+      },
+      mobile: true
+    });
+  }
+
+  function changeModel(name) {
+    document.querySelector("#live2d-widget-container").innerHTML = "";
+    currentModel = name;
+    loadModel(name);
+  }
+
+  loadModel(currentModel);
+</script>
